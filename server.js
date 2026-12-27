@@ -26,6 +26,9 @@ if (process.env.VERCEL && !fs.existsSync(dataFile)) {
 
 app.use(express.json({ limit: "25mb" }));
 app.use("/uploads", express.static(uploadsDir));
+app.use("/css", express.static(path.join(root, "css")));
+app.use("/js", express.static(path.join(root, "js")));
+app.use("/assets", express.static(path.join(root, "assets")));
 app.use(express.static(root, { extensions: ["html"] }));
 
 const storage = multer.diskStorage({
