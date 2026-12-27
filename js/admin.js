@@ -19,44 +19,71 @@ const ADMIN_PASS = "Kosh.12";
 function showToast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove("show"),2400)}
 
 let data;
-function loadData(){
-  try{
+async function loadData(){
+  try {
+    const response = await fetch("/api/data", { cache:"no-store" });
+    if (response.ok) return await response.json();
+  } catch (_error) { /* static fallback */ }
+  try {
     const s=localStorage.getItem(STORAGE_KEY);
     if(s){
       const saved=JSON.parse(s);
       saved.profile = { ...DEFAULT_DATA.profile, ...(saved.profile || {}) };
-      saved.profile.photo = "assets/kosh 9.jpeg";
-      const projectImages=["assets/kosh 8.jpeg","assets/kosh 5.jpeg","assets/kosh 6.jpeg","assets/kosh 11.jpeg"];
-      (saved.projects || []).forEach((project,index)=>{project.image=projectImages[index] || project.image});
-      const galleryImages=["assets/kosh1.jpeg","assets/kosh 2.jpeg","assets/kosh 10.jpeg","assets/kosh 4.jpeg","assets/kosh 11.jpeg","assets/kosh 6.jpeg","assets/kosh 12.jpeg","assets/kosh 8.jpeg"];
-      (saved.gallery || []).forEach((item,index)=>{item.image=galleryImages[index] || item.image});
-      const serviceImages={"IP Cameras":"assets/kosh 5.jpeg","Solar Cameras":"assets/kosh 6.jpeg","Standalone Cameras":"assets/kosh 4.jpeg"};
-      (saved.services || []).forEach(service=>{if(serviceImages[service.title])service.icon=serviceImages[service.title]});
+      saved.profile.photo = saved.profile.photo || "assets/kosh 9.jpeg";
       return saved;
     }
-  }catch(e){}
+  } catch (_error) {}
   return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
-function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+async function persist(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  const token=sessionStorage.getItem("kosh_admin_token");
+  if(!token) return;
+  try {
+    const response=await fetch("/api/data",{
+      method:"PUT",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify(data)
+    });
+    if(!response.ok) throw new Error("Save failed");
+  } catch(error) {
+    showToast("Saved locally — server save unavailable");
+  }
+}
 
 /* ---------- auth ---------- */
-function showApp(){
-  data = loadData();
+async function showApp(){
+  data = await loadData();
   $("#loginView").hidden = true;
   $("#appView").hidden = false;
   fillAll();
 }
 if (sessionStorage.getItem(AUTH_KEY)) showApp();
 
-$("#loginForm").addEventListener("submit", e => {
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventEvent?.();
   e.preventDefault();
-  const u = $("#loginUser").value.trim(), p = $("#loginPass").value;
-  if (u === ADMIN_USER && p === ADMIN_PASS) {
-    sessionStorage.setItem(AUTH_KEY, "demo-token");
-    showApp();
+  const username=$("#loginUser").value.trim();
+  const password=$("#loginPass").value;
+  try {
+    const response=await fetch("/api/auth/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username,password})
+    });
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error || "Invalid username or password");
+    sessionStorage.setItem(AUTH_KEY,result.token);
+    await showApp();
     showToast("Welcome back 👋");
-  } else {
-    $("#loginHint").textContent = "Invalid username or password.";
+  } catch(error) {
+    if(username===ADMIN_USER && password===ADMIN_PASS){
+      sessionStorage.setItem(AUTH_KEY,"local-preview-token");
+      await showApp();
+      showToast("Welcome back — local preview mode");
+    } else {
+      $("#loginHint").textContent=error.message;
+    }
   }
 });
 $("#logoutBtn").addEventListener("click", () => {
@@ -102,12 +129,25 @@ function fillProjects(){
       <div class="editor-row">
         <label>Title<input type="text" class="pj-title" value="${esc(p.title)}"></label>
         <label>Image URL<input type="text" class="pj-image" value="${esc(p.image)}"></label>
+        <label>Upload image<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="pj-file"></label>
         <label class="full">Description<textarea class="pj-desc" rows="2">${esc(p.description)}</textarea></label>
         <label>Technologies (comma separated)<input type="text" class="pj-tech" value="${esc(p.tech.join(", "))}"></label>
         <label>Live website link<input type="text" class="pj-live" value="${esc(p.live)}"></label>
         <label class="full">GitHub repository link<input type="text" class="pj-github" value="${esc(p.github)}"></label>
       </div>
     </div>`).join("");
+
+  $$(".pj-file", $("#projectsEditor")).forEach(input => {
+    input.addEventListener("change", async e => {
+      const file=e.target.files&&e.target.files[0];
+      if(!file)return;
+      try{
+        const url=await uploadImage(file);
+        $(".pj-image", e.target.closest(".editor-item")).value=url;
+        showToast("Project image uploaded ✓");
+      }catch(error){showToast(error.message)}
+    });
+  });
 }
 window.delProject = i => { if(confirm("Delete this project?")){ data.projects.splice(i,1); persist(); fillProjects(); showToast("Project deleted"); } };
 $("#addProjectBtn").addEventListener("click", () => {
@@ -256,3 +296,28 @@ $("#saveAllBtn").addEventListener("click", () => {
   persist();
   showToast("All changes saved ✓ — visible on the website now");
 });
+
+/* ---------- image uploads ---------- */
+async function uploadImage(file){
+  const token=sessionStorage.getItem(AUTH_KEY);
+  const form=new FormData();
+  form.append("image",file);
+  const response=await fetch("/api/upload",{method:"POST",headers:{Authorization:"Bearer "+token},body:form});
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error || "Image upload failed");
+  return result.url;
+}
+
+const pfPhotoFile=$("#pf-photo-file");
+if(pfPhotoFile){
+  pfPhotoFile.addEventListener("change",async e=>{
+    const file=e.target.files&&e.target.files[0];
+    if(!file)return;
+    try{
+      const url=await uploadImage(file);
+      $("#pf-photo").value=url;
+      $("#pf-photo-preview").src=url;
+      showToast("Profile photo uploaded ✓");
+    }catch(error){showToast(error.message)}
+  });
+}

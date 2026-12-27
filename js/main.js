@@ -6,7 +6,14 @@
 
 const STORAGE_KEY = "kosh_site_data";
 
-function loadData() {
+let DATA;
+
+async function loadData() {
+  try {
+    const response = await fetch("/api/data", { cache: "no-store" });
+    if (response.ok) return await response.json();
+  } catch (_error) { /* static hosting fallback */ }
+
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
@@ -33,7 +40,6 @@ function loadData() {
   } catch (e) { /* corrupted storage — fall back */ }
   return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
-const DATA = loadData();
 
 /* ---------- tiny helpers ---------- */
 const $  = (s, c = document) => c.querySelector(s);
@@ -252,10 +258,13 @@ const counterIO = new IntersectionObserver(entries => {
 $$(".stat-num").forEach(el => counterIO.observe(el));
 
 /* ---------- boot ---------- */
-$("#year").textContent = new Date().getFullYear();
-renderProfile();
-renderProjects();
-renderServices();
-renderGallery();
-renderContact();
-observeReveals();
+(async () => {
+  DATA = await loadData();
+  $("#year").textContent = new Date().getFullYear();
+  renderProfile();
+  renderProjects();
+  renderServices();
+  renderGallery();
+  renderContact();
+  observeReveals();
+})();

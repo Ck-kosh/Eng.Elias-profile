@@ -41,6 +41,20 @@ const ADMIN_USER = "admin";
 const ADMIN_PASS = "kosh2026";   // ← change before deployment
 ```
 
+## 🔐 Deployed Admin Login
+
+After deploying, open:
+
+- `https://YOUR-DOMAIN/admin`
+- `https://YOUR-DOMAIN/admin.html`
+
+Login credentials:
+
+- Username: `kosh`
+- Password: `Kosh.12`
+
+The server stores website changes in `data/site.json` and uploaded images in `uploads/`. Set `JWT_SECRET`, `ADMIN_USER`, and `ADMIN_PASS` environment variables on your hosting service before production use.
+
 ## ☁️ Step 1 — Cloud Storage for Images (Cloudinary)
 
 1. Create a free account at https://cloudinary.com
