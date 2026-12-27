@@ -15,12 +15,10 @@ const blobToken = process.env.BLOB_READ_WRITE_TOKEN;
 const root = __dirname;
 const sourceDataFile = path.join(root, "data", "site.json");
 const dataFile = sourceDataFile;
-const uploadsDir = path.join(root, "uploads");
-fs.mkdirSync(uploadsDir, { recursive: true });
-
-if (process.env.VERCEL && !fs.existsSync(dataFile)) {
-  fs.copyFileSync(sourceDataFile, dataFile);
-}
+const uploadsDir = process.env.VERCEL
+  ? path.join("/tmp", "kosh-uploads")
+  : path.join(root, "uploads");
+if (!process.env.VERCEL) fs.mkdirSync(uploadsDir, { recursive: true });
 
 app.use(express.json({ limit: "25mb" }));
 app.use("/uploads", express.static(uploadsDir));
