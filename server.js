@@ -11,9 +11,18 @@ const ADMIN_USER = process.env.ADMIN_USER || "kosh";
 const ADMIN_PASS = process.env.ADMIN_PASS || "Kosh.12";
 
 const root = __dirname;
-const dataFile = path.join(root, "data", "site.json");
-const uploadsDir = path.join(root, "uploads");
+const sourceDataFile = path.join(root, "data", "site.json");
+const dataFile = process.env.VERCEL
+  ? path.join("/tmp", "kosh-site.json")
+  : sourceDataFile;
+const uploadsDir = process.env.VERCEL
+  ? path.join("/tmp", "kosh-uploads")
+  : path.join(root, "uploads");
 fs.mkdirSync(uploadsDir, { recursive: true });
+
+if (process.env.VERCEL && !fs.existsSync(dataFile)) {
+  fs.copyFileSync(sourceDataFile, dataFile);
+}
 
 app.use(express.json({ limit: "25mb" }));
 app.use("/uploads", express.static(uploadsDir));
