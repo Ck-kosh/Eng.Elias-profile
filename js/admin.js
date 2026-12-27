@@ -38,16 +38,20 @@ async function loadData(){
 async function persist(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
   const token=sessionStorage.getItem("kosh_admin_token");
-  if(!token) return;
+  if(!token) return { ok:false, persistent:false };
   try {
     const response=await fetch("/api/data",{
       method:"PUT",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
-      body:JSON.stringify(data)
+      body:JSON.stringify(data),
+      cache:"no-store"
     });
-    if(!response.ok) throw new Error("Save failed");
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error || "Save failed");
+    return { ok:true, persistent:Boolean(result.persistent) };
   } catch(error) {
-    showToast("Saved locally — server save unavailable");
+    showToast("Server save failed — check deployment storage");
+    return { ok:false, persistent:false };
   }
 }
 
@@ -291,10 +295,14 @@ function saveContact(){
 
 /* ---------- save all ---------- */
 function fillAll(){ fillProfile(); fillProjects(); fillServices(); fillGallery(); fillContact(); }
-$("#saveAllBtn").addEventListener("click", () => {
+$("#saveAllBtn").addEventListener("click", async () => {
   saveProfile(); saveProjects(); saveServices(); saveGallery(); saveContact();
-  persist();
-  showToast("All changes saved ✓ — visible on the website now");
+  const { ok, persistent } = await persist();
+  if (ok) {
+    showToast(persistent ? "All changes saved ✓ — visible on the website now" : "All changes saved locally ✓");
+  } else {
+    showToast("Failed to save changes");
+  }
 });
 
 /* ---------- image uploads ---------- */
