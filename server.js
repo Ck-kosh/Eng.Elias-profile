@@ -83,8 +83,8 @@ app.post("/api/upload", requireAuth, upload.single("image"), (req, res) => {
   res.json({ url: `/uploads/${req.file.filename}` });
 });
 
-app.get("/admin", (_req, res) => res.redirect("/admin.html"));
-app.get("/admin/", (_req, res) => res.redirect("/admin.html"));
+app.get(["/", "/index.html"], (_req, res) => res.sendFile(path.join(root, "index.html")));
+app.get(["/admin", "/admin/", "/admin.html"], (_req, res) => res.sendFile(path.join(root, "admin.html")));
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Kosh profile is running at http://localhost:${PORT}`);
