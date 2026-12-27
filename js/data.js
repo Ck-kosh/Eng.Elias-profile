@@ -7,59 +7,68 @@
 const DEFAULT_DATA = {
   profile: {
     name: "Kosh",
-    tagline: "I build modern web applications and install professional security systems — from CCTV & IP cameras to solar cameras, alarm systems and automated school bells.",
-    bio: "I'm a passionate Software Engineer and Security Systems Specialist based in Kenya. I combine clean, reliable code with hands-on technical expertise to solve real problems — businesses hire me to build their digital products, and families, schools and companies trust me to protect their premises with professional CCTV, alarm and bell installations. Every project, whether software or security, gets the same standard: neat work, honest advice, and systems that simply work.",
-    photo: "assets/profile.png",
-    skills: ["JavaScript","HTML5","CSS3","Node.js","MongoDB","Python","CCTV Installation","IP Camera Config","Solar Systems","Alarm Systems","Electrical Bells","Networking"]
+    tagline: "Protect your home, school or business with professional CCTV and security systems — supplied, installed and configured for clear video, reliable recording and remote viewing.",
+    bio: "I'm a CCTV and Security Systems Specialist based in Kenya, providing dependable surveillance solutions for homes, schools and businesses. I handle camera selection, neat cabling, DVR/NVR setup, remote phone viewing, alarm systems and solar security cameras. I also develop software for clients who need connected monitoring tools, but security installation is my core service — every project is delivered with honest advice, clean workmanship and practical support.",
+    photo: "assets/kosh 9.jpeg",
+    skills: ["CCTV Installation","IP Cameras","Solar Security Cameras","DVR & NVR Setup","Remote Viewing","Alarm Systems","Siren Systems","School Bell Systems","Cable Management","Networking","JavaScript","Web Development"]
   },
   projects: [
     {
       id: 1,
-      title: "School Management System",
-      description: "A full web platform for schools to manage students, staff, fees, exams and reports — with role-based dashboards for admins, teachers and parents.",
-      image: "assets/project-1.svg",
-      tech: ["HTML","CSS","JavaScript","Node.js","MongoDB"],
-      live: "https://example.com",
-      github: "https://github.com/thekosh12"
+      title: "8-Camera Home CCTV System",
+      description: "A complete wired CCTV solution for a residential property, including camera placement, DVR recording, night vision setup and mobile remote viewing.",
+      image: "assets/kosh 8.jpeg",
+      tech: ["CCTV","DVR","Remote Viewing","Cable Installation"],
+      live: "https://wa.me/254769021360?text=Hello%20Kosh%2C%20I%27m%20interested%20in%20home%20CCTV",
+      github: "https://github.com/Ck-kosh"
     },
     {
       id: 2,
-      title: "Business Inventory & POS",
-      description: "Point-of-sale and stock management system for retail shops — tracks sales, stock levels, suppliers and generates daily reports.",
-      image: "assets/project-2.svg",
-      tech: ["JavaScript","Node.js","Express","MongoDB"],
-      live: "https://example.com",
-      github: "https://github.com/thekosh12"
+      title: "IP Camera Security Network",
+      description: "A professionally configured IP camera and NVR network for a business, with secure recording, zoned monitoring and viewing across multiple devices.",
+      image: "assets/kosh 5.jpeg",
+      tech: ["IP Cameras","NVR","Networking","Remote Monitoring"],
+      live: "https://wa.me/254769021360?text=Hello%20Kosh%2C%20I%27m%20interested%20in%20IP%20camera%20installation",
+      github: "https://github.com/Ck-kosh"
     },
     {
       id: 3,
-      title: "CCTV Client Monitoring App",
-      description: "A dashboard that lets clients view their camera feeds, playback recordings and receive motion alerts from any device.",
-      image: "assets/project-3.svg",
-      tech: ["JavaScript","HTML","CSS","REST API"],
-      live: "https://example.com",
-      github: "https://github.com/thekosh12"
+      title: "Solar Farm Surveillance",
+      description: "A standalone solar-powered camera system for a remote farm perimeter, designed to operate without mains power and provide mobile monitoring.",
+      image: "assets/kosh 6.jpeg",
+      tech: ["Solar CCTV","4G Viewing","Standalone Camera","Remote Site"],
+      live: "https://wa.me/254769021360?text=Hello%20Kosh%2C%20I%27m%20interested%20in%20solar%20CCTV",
+      github: "https://github.com/Ck-kosh"
+    },
+    {
+      id: 4,
+      title: "Automatic School Bell System",
+      description: "A complete programmed school bell installation with wired siren equipment, timers and dependable scheduling for lessons and breaks.",
+      image: "assets/kosh 11.jpeg",
+      tech: ["Electric Bells","Timer Control","School Siren","Scheduled Rings"],
+      live: "https://wa.me/254769021360?text=Hello%20Kosh%2C%20I%27m%20interested%20in%20electric%20school%20bells",
+      github: "https://github.com/Ck-kosh"
     }
   ],
   services: [
     { id:1, icon:"📹", title:"Cable CCTV Cameras", description:"Professional installation of traditional wired CCTV surveillance systems with high-quality video and secure recording." },
-    { id:2, icon:"🌐", title:"IP Cameras", description:"Installation and configuration of network-based IP security cameras with remote viewing on your phone." },
-    { id:3, icon:"☀️", title:"Solar Cameras", description:"Solar-powered surveillance cameras — perfect for remote areas and sites without reliable electricity." },
-    { id:4, icon:"📷", title:"Standalone Cameras", description:"Independent security camera systems that record to memory cards — simple, affordable and effective." },
+    { id:2, icon:"assets/kosh 5.jpeg", title:"IP Cameras", description:"Installation and configuration of network-based IP security cameras with remote viewing on your phone." },
+    { id:3, icon:"assets/kosh 6.jpeg", title:"Solar Cameras", description:"Solar-powered surveillance cameras — perfect for remote areas and sites without reliable electricity." },
+    { id:4, icon:"assets/kosh 4.jpeg", title:"Standalone Cameras", description:"Independent security camera systems that record to memory cards — simple, affordable and effective." },
     { id:5, icon:"🚪", title:"Gate Alarm Systems", description:"Alarm systems with bell notifications inside the house whenever someone accesses or triggers the gate." },
     { id:6, icon:"🚨", title:"Siren Cameras", description:"Security cameras equipped with built-in siren alarms that scare off intruders instantly." },
     { id:7, icon:"🔔", title:"Electric Bells for Schools", description:"Installation of reliable electric bell systems for school notifications, break times and assemblies." },
     { id:8, icon:"⏰", title:"Automatic Siren Bells with Timers", description:"Automated siren and bell systems programmed to ring according to your exact schedule." }
   ],
   gallery: [
-    { id:1, image:"assets/gallery-1.svg", title:"4-Camera Home CCTV Setup", category:"cctv", desc:"Full wired DVR system installed for a private residence." },
-    { id:2, image:"assets/gallery-2.svg", title:"Solar Camera — Farm Perimeter", category:"solar", desc:"Solar-powered 4G camera securing a farm boundary." },
-    { id:3, image:"assets/gallery-3.svg", title:"School Bell Timer System", category:"school", desc:"Automatic bell programmed for 8 daily schedules." },
-    { id:4, image:"assets/gallery-4.svg", title:"8-Channel IP Camera Network", category:"cctv", desc:"NVR-based IP system with remote phone viewing." },
-    { id:5, image:"assets/gallery-5.svg", title:"Gate Alarm + Indoor Bell", category:"alarm", desc:"Gate-triggered alarm with notification bell in the house." },
-    { id:6, image:"assets/gallery-6.svg", title:"Inventory POS Dashboard", category:"software", desc:"Stock and sales dashboard built for a retail client." },
-    { id:7, image:"assets/gallery-7.svg", title:"Siren Camera — Shop Front", category:"alarm", desc:"Camera with motion-activated siren at a storefront." },
-    { id:8, image:"assets/gallery-8.svg", title:"Standalone Camera — Parking", category:"cctv", desc:"SD-card camera monitoring a private parking area." }
+    { id:1, image:"assets/kosh1.jpeg", title:"Outdoor Lighting & Security Perimeter", category:"cctv", desc:"Outdoor security setup with perimeter lighting and camera coverage." },
+    { id:2, image:"assets/kosh 2.jpeg", title:"Professional CCTV Conduit Installation", category:"cctv", desc:"Neat cable routing and secure conduit installation for a home security system." },
+    { id:3, image:"assets/kosh 10.jpeg", title:"School Electric Bell Equipment", category:"school", desc:"Bell control equipment and wiring prepared for a school installation." },
+    { id:4, image:"assets/kosh 4.jpeg", title:"Camera Mounting & Alignment", category:"cctv", desc:"Camera mounting and precise alignment for reliable monitoring coverage." },
+    { id:5, image:"assets/kosh 11.jpeg", title:"Electric Bell Timer & Siren Setup", category:"school", desc:"Timer-based school bell system for scheduled lessons and break periods." },
+    { id:6, image:"assets/kosh 6.jpeg", title:"Solar Surveillance Installation", category:"solar", desc:"Solar-powered security equipment installed for dependable remote monitoring." },
+    { id:7, image:"assets/kosh 12.jpeg", title:"Completed School Bell Installation", category:"school", desc:"Professional electric bell and siren installation completed on site." },
+    { id:8, image:"assets/kosh 8.jpeg", title:"Completed Roof-Mounted CCTV Setup", category:"cctv", desc:"Finished CCTV installation with a secure, properly aligned camera setup." }
   ],
   contact: {
     phone: "+254769021360",
@@ -67,10 +76,8 @@ const DEFAULT_DATA = {
     whatsapp: "254769021360",
     location: "Kenya — available nationwide",
     socials: [
-      { name:"GitHub", url:"https://github.com/thekosh12", icon:"github" },
-      { name:"LinkedIn", url:"https://linkedin.com/in/thekosh12", icon:"linkedin" },
-      { name:"X (Twitter)", url:"https://x.com/thekosh12", icon:"x" },
-      { name:"Instagram", url:"https://instagram.com/thekosh12", icon:"instagram" }
+      { name:"GitHub", url:"https://github.com/Ck-kosh", icon:"github" },
+      { name:"LinkedIn", url:"https://linkedin.com/in/thekosh12", icon:"linkedin" }
     ]
   }
 };

@@ -20,7 +20,21 @@ function showToast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("s
 
 let data;
 function loadData(){
-  try{const s=localStorage.getItem(STORAGE_KEY);if(s)return JSON.parse(s);}catch(e){}
+  try{
+    const s=localStorage.getItem(STORAGE_KEY);
+    if(s){
+      const saved=JSON.parse(s);
+      saved.profile = { ...DEFAULT_DATA.profile, ...(saved.profile || {}) };
+      saved.profile.photo = "assets/kosh 9.jpeg";
+      const projectImages=["assets/kosh 8.jpeg","assets/kosh 5.jpeg","assets/kosh 6.jpeg","assets/kosh 11.jpeg"];
+      (saved.projects || []).forEach((project,index)=>{project.image=projectImages[index] || project.image});
+      const galleryImages=["assets/kosh1.jpeg","assets/kosh 2.jpeg","assets/kosh 10.jpeg","assets/kosh 4.jpeg","assets/kosh 11.jpeg","assets/kosh 6.jpeg","assets/kosh 12.jpeg","assets/kosh 8.jpeg"];
+      (saved.gallery || []).forEach((item,index)=>{item.image=galleryImages[index] || item.image});
+      const serviceImages={"IP Cameras":"assets/kosh 5.jpeg","Solar Cameras":"assets/kosh 6.jpeg","Standalone Cameras":"assets/kosh 4.jpeg"};
+      (saved.services || []).forEach(service=>{if(serviceImages[service.title])service.icon=serviceImages[service.title]});
+      return saved;
+    }
+  }catch(e){}
   return JSON.parse(JSON.stringify(DEFAULT_DATA));
 }
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}

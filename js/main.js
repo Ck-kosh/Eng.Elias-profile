@@ -11,7 +11,21 @@ function loadData() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const data = JSON.parse(saved);
-      if (data?.profile && (!data.profile.photo || data.profile.photo === "assets/profile.jpg" || data.profile.photo === "assets/profile.svg")) {
+      data.profile = { ...DEFAULT_DATA.profile, ...(data.profile || {}) };
+      data.profile.photo = "assets/kosh 9.jpeg";
+      data.projects = data.projects?.length ? data.projects : DEFAULT_DATA.projects;
+      const projectImages = ["assets/kosh 8.jpeg", "assets/kosh 5.jpeg", "assets/kosh 6.jpeg", "assets/kosh 11.jpeg"];
+      data.projects.forEach((project, index) => { project.image = projectImages[index] || project.image; });
+      data.services = data.services?.length ? data.services : DEFAULT_DATA.services;
+      const serviceImages = { "IP Cameras":"assets/kosh 5.jpeg", "Solar Cameras":"assets/kosh 6.jpeg", "Standalone Cameras":"assets/kosh 4.jpeg" };
+      data.services.forEach(service => { if (serviceImages[service.title]) service.icon = serviceImages[service.title]; });
+      data.gallery = data.gallery?.length ? data.gallery : DEFAULT_DATA.gallery;
+      const galleryImages = ["assets/kosh1.jpeg","assets/kosh 2.jpeg","assets/kosh 10.jpeg","assets/kosh 4.jpeg","assets/kosh 11.jpeg","assets/kosh 6.jpeg","assets/kosh 12.jpeg","assets/kosh 8.jpeg"];
+      data.gallery.forEach((item, index) => { item.image = galleryImages[index] || item.image; });
+      data.contact = { ...DEFAULT_DATA.contact, ...(data.contact || {}) };
+      data.contact.socials = (data.contact.socials || DEFAULT_DATA.contact.socials)
+        .filter(s => s.name !== "X (Twitter)" && s.name !== "Instagram" && s.icon !== "x" && s.icon !== "instagram");
+      if (!data.profile.photo || data.profile.photo === "assets/profile.jpg" || data.profile.photo === "assets/profile.svg") {
         data.profile.photo = "assets/profile.png";
       }
       return data;
@@ -40,7 +54,7 @@ function showToast(msg) {
 function renderProfile() {
   const p = DATA.profile;
   const profilePhoto = p.photo && p.photo !== "assets/profile.jpg" && p.photo !== "assets/profile.svg" ? p.photo : "assets/profile.png";
-  document.title = `${p.name} — Software Engineer & Security Systems Specialist`;
+  document.title = `${p.name} — CCTV & Security Systems Specialist`;
   $("#heroName").textContent = p.name;
   if (p.tagline) $("#heroTagline").textContent = p.tagline;
   $("#profilePhoto").src = profilePhoto;
@@ -61,7 +75,7 @@ function renderProjects() {
         <p>${esc(p.description)}</p>
         <div class="tech-tags">${p.tech.map(t => `<span>${esc(t)}</span>`).join("")}</div>
         <div class="project-links">
-          <a class="plink plink-live" href="${esc(p.live)}" target="_blank" rel="noopener">Live Demo ↗</a>
+          <a class="plink plink-live" href="${esc(p.live)}" target="_blank" rel="noopener">Request Similar Service ↗</a>
           <a class="plink plink-git" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
@@ -70,13 +84,18 @@ function renderProjects() {
 
 /* ---------- services ---------- */
 function renderServices() {
-  $("#servicesGrid").innerHTML = DATA.services.map(s => `
+  $("#servicesGrid").innerHTML = DATA.services.map(s => {
+    const icon = s.icon.includes("/")
+      ? `<img src="${esc(s.icon)}" alt="${esc(s.title)}" loading="lazy">`
+      : esc(s.icon);
+    return `
     <article class="service-card reveal">
-      <div class="service-icon">${esc(s.icon)}</div>
+      <div class="service-icon">${icon}</div>
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.description)}</p>
       <a class="service-enquire" href="#contact" data-service="${esc(s.title)}">Enquire Now →</a>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 }
 
 /* ---------- gallery + filter + search ---------- */
